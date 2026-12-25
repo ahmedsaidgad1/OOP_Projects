@@ -10,7 +10,7 @@ public class Main {
         for (Device device : devices) {
             try {
                 device.charge(15);
-            } catch (overChargeException e) {
+            } catch (OverChargeException e) {
                 System.out.println(e.getMessage());
             } finally {
                 device.showBattery();

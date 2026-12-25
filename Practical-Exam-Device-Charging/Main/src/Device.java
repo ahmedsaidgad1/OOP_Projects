@@ -1,4 +1,4 @@
-public abstract class Device implements chargeable {
+public abstract class Device implements Chargeable {
     private String brand;
     protected int batteryLevel;
 
@@ -18,9 +18,9 @@ public abstract class Device implements chargeable {
     }
 
     @Override
-    public void charge(int amount) throws overChargeException {
+    public void charge(int amount) throws OverChargeException {
         if (batteryLevel + amount > MAX_BATTERY) {
-            throw new overChargeException("Cannot charge " + brand + " by " + amount + "%, battery would exceed 100%");
+            throw new OverChargeException("Cannot charge " + brand + " by " + amount + "%, battery would exceed 100%");
         }
         batteryLevel += amount;
         System.out.println("Charging " + brand + " by " + amount + "%");
